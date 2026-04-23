@@ -1,0 +1,349 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-deep: #040b1b;
+  --bg-surface: rgba(10, 19, 39, 0.72);
+  --bg-card: rgba(15, 28, 54, 0.7);
+  --line: rgba(120, 174, 230, 0.28);
+  --text-main: #e8efff;
+  --text-muted: #b7c8e8;
+  --accent: #57d4ff;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(52, 211, 153, 0.18), transparent 34%),
+    radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.2), transparent 32%),
+    linear-gradient(180deg, #07132a 0%, #040913 100%);
+  color: var(--text-main);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 20px 80px;
+  display: grid;
+  gap: 20px;
+}
+
+.hero,
+.panel,
+.metric-card {
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+  box-shadow: 0 14px 56px rgba(0, 0, 0, 0.35);
+}
+
+.hero {
+  padding: 38px;
+  animation: rise-in 450ms ease-out;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  color: #95e6ff;
+  font-size: 0.74rem;
+  margin: 0;
+}
+
+h1 {
+  margin: 12px 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.9rem);
+  line-height: 0.97;
+}
+
+h2 {
+  margin: 0;
+}
+
+.lede {
+  max-width: 700px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1.04rem;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.metric-card {
+  padding: 18px 20px;
+  background: linear-gradient(160deg, rgba(12, 33, 67, 0.76), rgba(6, 18, 37, 0.9));
+  animation: rise-in 500ms ease-out;
+}
+
+.metric-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.metric-card strong {
+  font-size: 1.9rem;
+}
+
+.panel {
+  padding: 24px;
+  animation: rise-in 550ms ease-out;
+}
+
+.panel-form {
+  background: linear-gradient(170deg, rgba(10, 25, 51, 0.78), rgba(5, 16, 33, 0.92));
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  gap: 10px;
+}
+
+.status-badge,
+.status-chip {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.status-ready,
+.status-active {
+  color: var(--success);
+  border-color: rgba(74, 222, 128, 0.3);
+  background: rgba(22, 101, 52, 0.35);
+}
+
+.status-loading,
+.status-draft,
+.status-saving,
+.status-idle {
+  color: var(--warning);
+  border-color: rgba(251, 191, 36, 0.3);
+  background: rgba(146, 64, 14, 0.3);
+}
+
+.status-error,
+.status-archived {
+  color: var(--danger);
+  border-color: rgba(248, 113, 113, 0.3);
+  background: rgba(127, 29, 29, 0.34);
+}
+
+.create-form {
+  display: grid;
+  gap: 14px;
+}
+
+.create-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.form-row {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 2fr 1fr;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: var(--text-main);
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  background: rgba(2, 11, 24, 0.88);
+  padding: 10px 12px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid rgba(87, 212, 255, 0.36);
+  outline-offset: 1px;
+}
+
+button {
+  border: 1px solid rgba(87, 212, 255, 0.42);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: linear-gradient(140deg, rgba(14, 116, 144, 0.58), rgba(30, 64, 175, 0.68));
+  cursor: pointer;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.toolbar {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 180px 120px;
+  margin-bottom: 16px;
+}
+
+.state-panel,
+.empty-message,
+.inline-alert {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(10, 17, 30, 0.6);
+}
+
+.inline-alert {
+  color: #fecaca;
+}
+
+.empty-message {
+  color: var(--text-muted);
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+li {
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(18, 34, 62, 0.8), rgba(7, 18, 37, 0.9));
+  border: 1px solid rgba(125, 211, 252, 0.2);
+}
+
+li p,
+li small {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+}
+
+.list-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stack-line {
+  font-size: 0.9rem;
+  color: #a5f3fc;
+}
+
+.list-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.download-btn {
+  background: linear-gradient(140deg, rgba(20, 184, 166, 0.5), rgba(6, 182, 212, 0.65));
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.download-btn:hover {
+  background: linear-gradient(140deg, rgba(20, 184, 166, 0.7), rgba(6, 182, 212, 0.85));
+  transform: translateY(-1px);
+  border-color: rgba(45, 212, 191, 0.6);
+}
+
+.download-btn:active {
+  transform: translateY(0);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .app-shell {
+    padding: 24px 14px 40px;
+  }
+
+  .hero,
+  .panel,
+  .metric-card {
+    border-radius: 18px;
+  }
+
+  .hero,
+  .panel {
+    padding: 16px;
+  }
+}
